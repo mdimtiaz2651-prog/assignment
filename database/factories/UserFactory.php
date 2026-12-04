@@ -12,14 +12,14 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
-    protected static ?string $password;
+    protected $model = User::class;
 
     /**
-     * Define the model's default state.
-     *
+     * @var string|null
+     */
+    protected static ?string $password = null;
+
+    /**
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -29,13 +29,36 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'role' => User::ROLE_RESEARCHER,
+            'phone' => fake()->numerify('+8801##########'),
+            'supervisor_id' => null,
             'remember_token' => Str::random(10),
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
+    public function supervisor(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_SUPERVISOR,
+            'supervisor_id' => null,
+        ]);
+    }
+
+    public function researcher(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_RESEARCHER,
+        ]);
+    }
+
+    public function supervisedBy(User $supervisor): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_RESEARCHER,
+            'supervisor_id' => $supervisor->getKey(),
+        ]);
+    }
+
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [
