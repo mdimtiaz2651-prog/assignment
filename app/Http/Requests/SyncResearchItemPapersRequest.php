@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\ResearchItem;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -9,6 +10,12 @@ class SyncResearchItemPapersRequest extends FormRequest
 {
     public function authorize(): bool
     {
+        $item = $this->route('item');
+
+        if ($item instanceof ResearchItem && $this->user()?->cannot('view', $item)) {
+            abort(404);
+        }
+
         return true;
     }
 

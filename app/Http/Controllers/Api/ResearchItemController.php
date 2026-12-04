@@ -36,6 +36,12 @@ class ResearchItemController extends Controller
             ->when($request->validated('type'), fn ($q, $type) => $q->where('type', $type))
             ->when($request->validated('priority'), fn ($q, $priority) => $q->where('priority', $priority))
             ->when($request->validated('researcher_id'), fn ($q, $id) => $q->where('researcher_id', $id))
+            ->when($request->validated('search'), function ($q, $search) {
+                $q->where(function ($inner) use ($search) {
+                    $inner->where('title', 'like', '%'.$search.'%')
+                        ->orWhere('description', 'like', '%'.$search.'%');
+                });
+            })
             ->when($request->boolean('overdue'), fn ($q) => $q->overdue());
 
         $items = $query

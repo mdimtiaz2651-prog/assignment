@@ -2,10 +2,11 @@
 
 namespace App\Http\Resources;
 
+use App\Models\ProgressLog;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** @mixin \App\Models\ProgressLog */
+/** @mixin ProgressLog */
 class ProgressLogResource extends JsonResource
 {
     /**

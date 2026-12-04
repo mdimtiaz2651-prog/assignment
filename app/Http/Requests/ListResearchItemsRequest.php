@@ -23,6 +23,7 @@ class ListResearchItemsRequest extends FormRequest
             'type' => ['sometimes', Rule::in(ResearchItem::TYPES)],
             'priority' => ['sometimes', Rule::in(ResearchItem::PRIORITIES)],
             'researcher_id' => ['sometimes', 'integer', 'min:1'],
+            'search' => ['sometimes', 'string', 'max:255'],
             'overdue' => ['sometimes', 'boolean'],
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
             'page' => ['sometimes', 'integer', 'min:1'],

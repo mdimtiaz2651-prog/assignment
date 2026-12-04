@@ -2,10 +2,11 @@
 
 namespace App\Http\Resources;
 
+use App\Models\ResearchItem;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** @mixin \App\Models\ResearchItem */
+/** @mixin ResearchItem */
 class ResearchItemResource extends JsonResource
 {
     /**

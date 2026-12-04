@@ -88,6 +88,11 @@ class VisibilityTest extends TestCase
 
         $this->putJson('/api/research-items/'.$other->id, ['title' => 'stolen'])
             ->assertStatus(404);
+
+        // Visibility is checked before validation, so an invalid payload
+        // cannot be used to distinguish an existing foreign row from a 404.
+        $this->putJson('/api/research-items/'.$other->id, ['type' => 'not-a-type'])
+            ->assertStatus(404);
     }
 
     public function test_researcher_create_ignores_a_supplied_researcher_id(): void

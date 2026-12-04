@@ -9,7 +9,6 @@ use App\Http\Controllers\Api\ProgressLogController;
 use App\Http\Controllers\Api\ReadingListController;
 use App\Http\Controllers\Api\ResearchItemController;
 use App\Http\Controllers\Api\ResearchItemPaperController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health-check', HealthCheckController::class)->name('health-check');
@@ -28,10 +27,7 @@ Route::middleware('throttle:password-otp')->group(function () {
 });
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/me', fn (Request $request) => \App\Support\ApiResponse::success(
-        new \App\Http\Resources\UserResource($request->user()->load('supervisor')),
-        'Authenticated user retrieved.'
-    ))->name('me');
+    Route::get('/me', [AuthController::class, 'me'])->name('me');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

@@ -48,6 +48,14 @@ class AuthController extends Controller
         ], 'Login successful.');
     }
 
+    public function me(Request $request): JsonResponse
+    {
+        return ApiResponse::success(
+            new UserResource($request->user()->load('supervisor')),
+            'Authenticated user retrieved.'
+        );
+    }
+
     public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()?->delete();

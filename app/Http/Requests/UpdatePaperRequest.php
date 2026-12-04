@@ -10,6 +10,12 @@ class UpdatePaperRequest extends FormRequest
 {
     public function authorize(): bool
     {
+        $paper = $this->route('paper');
+
+        if ($paper instanceof Paper && $this->user()?->cannot('view', $paper)) {
+            abort(404);
+        }
+
         return true;
     }
 

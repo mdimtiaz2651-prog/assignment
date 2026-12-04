@@ -33,7 +33,7 @@ class OtpService
         $cooldownKey = 'otp:login:request:'.hash('sha256', $email);
 
         if (Cache::has($cooldownKey)) {
-            throw new OtpCooldownException();
+            throw new OtpCooldownException;
         }
 
         $user = User::query()->where('email', $email)->first();
@@ -46,7 +46,7 @@ class OtpService
                 && $existing->sent_at->gt(now()->subSeconds(self::COOLDOWN_SECONDS))) {
                 Cache::put($cooldownKey, true, self::COOLDOWN_SECONDS);
 
-                throw new OtpCooldownException();
+                throw new OtpCooldownException;
             }
 
             $code = $this->generateCode();
@@ -76,7 +76,7 @@ class OtpService
         $otp = $user?->loginOtp;
 
         if ($user === null || $otp === null) {
-            throw new InvalidOtpException();
+            throw new InvalidOtpException;
         }
 
         $this->assertUsable($otp);
@@ -84,7 +84,7 @@ class OtpService
         if (! Hash::check($code, $otp->otp_hash)) {
             $otp->increment('attempts');
 
-            throw new InvalidOtpException();
+            throw new InvalidOtpException;
         }
 
         $otp->forceFill(['used_at' => now()])->save();
@@ -101,7 +101,7 @@ class OtpService
         $cooldownKey = 'otp:password:request:'.hash('sha256', $email);
 
         if (Cache::has($cooldownKey)) {
-            throw new OtpCooldownException();
+            throw new OtpCooldownException;
         }
 
         $user = User::query()->where('email', $email)->first();
@@ -114,7 +114,7 @@ class OtpService
                 && $existing->created_at->gt(now()->subSeconds(self::COOLDOWN_SECONDS))) {
                 Cache::put($cooldownKey, true, self::COOLDOWN_SECONDS);
 
-                throw new OtpCooldownException();
+                throw new OtpCooldownException;
             }
 
             PasswordOtp::query()->where('email', $email)->delete();
@@ -146,17 +146,17 @@ class OtpService
         $record = PasswordOtp::query()->where('email', $email)->latest('id')->first();
 
         if ($record === null || $record->isVerified()) {
-            throw new InvalidOtpException();
+            throw new InvalidOtpException;
         }
 
         if ($record->isExpired() || $record->isLocked()) {
-            throw new InvalidOtpException();
+            throw new InvalidOtpException;
         }
 
         if (! Hash::check($code, $record->otp_hash)) {
             $record->increment('attempts');
 
-            throw new InvalidOtpException();
+            throw new InvalidOtpException;
         }
 
         $resetToken = Str::random(64);
@@ -200,7 +200,7 @@ class OtpService
     private function assertUsable(LoginOtp $otp): void
     {
         if ($otp->isUsed() || $otp->isExpired() || $otp->isLocked()) {
-            throw new InvalidOtpException();
+            throw new InvalidOtpException;
         }
     }
 
