@@ -18,7 +18,9 @@ class UpdateResearchItemRequest extends FormRequest
     {
         // Ownership of an item can never be transferred by a researcher.
         if ($this->user()?->isResearcher()) {
-            $this->request->remove('researcher_id');
+            $this->isJson()
+                ? $this->json()->remove('researcher_id')
+                : $this->request->remove('researcher_id');
         }
     }
 

@@ -97,6 +97,10 @@ class ResearchItemController extends Controller
 
         $data = $request->validated();
 
+        if ($request->user()->isResearcher()) {
+            unset($data['researcher_id']);
+        }
+
         if (($data['status'] ?? $item->status) !== 'blocked') {
             $data['blocked_reason'] = null;
         }

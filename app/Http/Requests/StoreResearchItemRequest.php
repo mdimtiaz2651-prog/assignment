@@ -19,7 +19,9 @@ class StoreResearchItemRequest extends FormRequest
         // A researcher may only create work for themselves. Any researcher_id
         // supplied in the body is discarded before validation or persistence.
         if ($this->user()?->isResearcher()) {
-            $this->request->remove('researcher_id');
+            $this->isJson()
+                ? $this->json()->remove('researcher_id')
+                : $this->request->remove('researcher_id');
         }
     }
 
