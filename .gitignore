@@ -24,3 +24,6 @@ Homestead.yaml
 Thumbs.db
 /frontend/node_modules
 /frontend/dist
+
+# Local submission archive (not part of the repository)
+/frontend/public/*.zip
