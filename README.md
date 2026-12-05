@@ -1,5 +1,16 @@
 # Lumen Store — Laravel 12 API + Vue 3 storefront
 
+**Passwordless commerce, end to end.** A complete customer path: catalogue, cart, wishlist, checkout, demo SSLCommerz payment and order history.
+
+[Live demo](https://work-2-tuabtlloamufwkjc.prod-runtime.all-hands.dev/) · [Portfolio](https://mdimtiaz2651-prog.github.io/portfolio/) · [Fieldnotes (sister project)](https://github.com/mdimtiaz2651-prog/assignment/tree/phd-tracker) · [Postman collection](docs/Lumen-Store.postman_collection.json)
+
+![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![PHP 8.2](https://img.shields.io/badge/PHP-8.2+-777BB4?style=flat-square&logo=php&logoColor=white)
+![Vue 3](https://img.shields.io/badge/Vue-3-42B883?style=flat-square&logo=vue.js&logoColor=white)
+![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Sanctum](https://img.shields.io/badge/Sanctum-API-FF2D20?style=flat-square)
+![Tests](https://img.shields.io/badge/PHPUnit-16%20tests-3C9?style=flat-square)
+
 A complete ecommerce demo built for the Laravel 12 assignment. The API is JSON-only, uses passwordless email OTP login with Sanctum personal access tokens, and is consumed by a Vue 3 single-page storefront in `frontend/`.
 
 The demo covers the full customer path: browse the catalogue, filter products, save a wishlist, manage a cart, place an order, complete a **demo** SSLCommerz payment, and review order history.
@@ -272,3 +283,16 @@ The Postman collection in `docs/` contains every endpoint with example bodies an
 - Product photography is loaded from Unsplash; an internet connection is needed for images.
 - The assignment is intentionally single-vendor and customer-facing; there is no admin panel.
 - Passwords exist only for account recovery and are not part of the login flow.
+
+---
+
+## Also in this repository
+
+The `phd-tracker` branch contains **Fieldnotes**, a separate Laravel 12 + Vue 3 build for PhD research operations. It focuses on transitive supervisor visibility, OTP auth, policies and query scopes.
+
+- Branch: https://github.com/mdimtiaz2651-prog/assignment/tree/phd-tracker
+- Portfolio case study: https://mdimtiaz2651-prog.github.io/portfolio/#work
+
+## License
+
+MIT
