@@ -1,0 +1,17 @@
+{
+  "name": "Md Imtiaz — Full-Stack Developer",
+  "short_name": "Md Imtiaz",
+  "description": "Laravel APIs, Vue interfaces, and the details that make software reliable.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1ede3",
+  "theme_color": "#10110d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
