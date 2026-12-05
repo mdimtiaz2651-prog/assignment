@@ -4,6 +4,7 @@
 
 [Live demo](https://work-2-tuabtlloamufwkjc.prod-runtime.all-hands.dev/) · [Portfolio](https://mdimtiaz2651-prog.github.io/portfolio/) · [Fieldnotes (sister project)](https://github.com/mdimtiaz2651-prog/assignment/tree/phd-tracker) · [Postman collection](docs/Lumen-Store.postman_collection.json)
 
+![Lumen v1.0.0](https://img.shields.io/badge/Lumen-v1.0.0-blue?style=flat-square)
 ![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 ![PHP 8.2](https://img.shields.io/badge/PHP-8.2+-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Vue 3](https://img.shields.io/badge/Vue-3-42B883?style=flat-square&logo=vue.js&logoColor=white)
