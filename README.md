@@ -1,5 +1,16 @@
 # Fieldnotes — PhD Research Tracker
 
+**Research operations without the administrator problem.** A Laravel 12 API and Vue 3 client for research items, papers, progress logs and deadlines.
+
+[Portfolio case study](https://mdimtiaz2651-prog.github.io/portfolio/#work) · [Postman collection](docs/PhD-Research-Tracker.postman_collection.json) · [Lumen Store (sister project)](https://github.com/mdimtiaz2651-prog/assignment/tree/main)
+
+![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![PHP 8.2](https://img.shields.io/badge/PHP-8.2+-777BB4?style=flat-square&logo=php&logoColor=white)
+![Vue 3](https://img.shields.io/badge/Vue-3-42B883?style=flat-square&logo=vue.js&logoColor=white)
+![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Sanctum](https://img.shields.io/badge/Sanctum-API-FF2D20?style=flat-square)
+![PHPUnit](https://img.shields.io/badge/PHPUnit-42%20tests%20%C2%B7%20277%20assertions-3C9?style=flat-square)
+
 A Laravel 12 + MySQL REST API for a PhD researcher's reading, experiments and writing, with supervisors who oversee the researchers assigned to them. A Vue 3 single-page app in `frontend/` consumes the API.
 
 Every response is JSON. There are no Blade views and no session login. Authentication is passwordless: request a six-digit code by email, exchange it for a Sanctum personal access token.
@@ -285,3 +296,17 @@ frontend/                   Vue 3 SPA
 docs/                       Postman collection
 tests/Feature/              auth, visibility, dashboard, validation, query counts
 ```
+
+---
+
+## Related
+
+The `main` branch contains **Lumen Store**, a passwordless Laravel 12 + Vue 3 ecommerce build.
+
+- Branch: https://github.com/mdimtiaz2651-prog/assignment/tree/main
+- Live demo: https://work-2-tuabtlloamufwkjc.prod-runtime.all-hands.dev/
+- Portfolio: https://mdimtiaz2651-prog.github.io/portfolio/
+
+## License
+
+MIT — see [LICENSE](LICENSE).
